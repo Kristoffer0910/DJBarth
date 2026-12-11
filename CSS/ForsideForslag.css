@@ -25,8 +25,10 @@ html:has(.forslag) {
 /* ---------- Toppfelt ---------- */
 .hero {
     position: relative;
-    height: 100vh;
-    min-height: 560px;
+    /* Minst en skjermhøyde, men vokser hvis innholdet trenger mer plass,
+       slik at overskriften aldri havner under den faste menylinja. */
+    min-height: max(100vh, 560px);
+    padding-top: 130px;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -57,7 +59,7 @@ html:has(.forslag) {
     position: relative;
     width: min(1200px, 88%);
     margin: 0 auto;
-    padding-bottom: 28vh;
+    padding-bottom: clamp(48px, 18vh, 28vh);
     text-align: center;
 }
 
